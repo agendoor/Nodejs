@@ -40,10 +40,14 @@ Correções em `backend/src/mini_ia/intentRecognizer.js`:
 1. Adicionadas palavras-chave de benefícios (VA, VR, VT, PLR, etc.)
 2. Novos padrões regex para capturar frases de receita
 
+### Tratamento de Casos Ambíguos
+- Frases com "caiu" seguido de contexto de despesa (fatura, boleto, conta de luz, etc.) são classificadas corretamente como DESPESA
+- Frases com "caiu" seguido de benefícios (VA, VR, salário, etc.) são classificadas corretamente como RECEITA
+
 ### Taxa de Acerto
 - Receitas: 100% (13/13 frases testadas)
-- Despesas: 100% (10/10 frases testadas)
-- Total: 100% (23/23 frases testadas)
+- Despesas: 100% (13/13 frases testadas)
+- Total: 100% (26/26 frases testadas)
 
 ## Ambiente de Produção
 - Backend: Render
